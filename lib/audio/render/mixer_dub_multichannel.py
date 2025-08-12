@@ -17,7 +17,7 @@ class DubbedAudioResult(TypedDict):
     dialog_mix: str # Ch3+4
     music_and_fx: List[str] # Ch5+6 / Ch7+8
 
-USE_UNITY_GAIN_MIX = False
+USE_UNITY_GAIN_MIX = True
 
 def get_multichannel_dub_mix(
     tracks: List[RenderTrack],
@@ -228,6 +228,7 @@ def create_multichannel_master(
         # TODO: would this create problems with clipping?
         # TODO: make sure limiting becomes a safery net rather than a primary tool!!
         # TODO: using limiter as a primary tool will cause issues with dynamic range
+        dubbed_mix_stereo = dubbed_dialog_stereo.copy()
         for i, mne_stereo in enumerate(mne_stereo_tracks):
             mne_padded = pad_to_length(mne_stereo, max_length)
             dubbed_mix_stereo += mne_padded
@@ -236,7 +237,7 @@ def create_multichannel_master(
         logger.info("🎛️🔥 Using distributed gain mix")
         # start with dialog at -1.9 dB (~0.8 linear) and distribute remaining 0.2 across M&E tracks
         dialog_gain = 0.8
-        dubbed_mix_stereo = dubbed_dialog_stereo * dialog_gain
+        dubbed_mix_stereo = dubbed_dialog_stereo.copy() * dialog_gain
         logger.info(f"- Dialog gain: {dialog_gain:.3f} ({20 * np.log10(dialog_gain):.1f} dB)")
         
         if mne_stereo_tracks:

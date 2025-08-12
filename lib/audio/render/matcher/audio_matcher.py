@@ -165,7 +165,7 @@ class AudioMatcher:
             # Calculate time in seconds and percentage of reference audio
             n_samples = self.reference_audio.shape[0] if self.reference_audio.ndim == 1 else self.reference_audio.shape[0]
             start_sample = max(0, int(in_ms * self.reference_sr / 1000))
-            end_sample = min(n_samples, int(out_ms * self.sr / 1000))
+            end_sample = min(n_samples, int(out_ms * self.reference_sr / 1000))
             if end_sample <= start_sample:
                 raise ValueError(f"❌ Empty/invalid reference range: {in_ms:.1f}ms–{out_ms:.1f}ms")
             if ENABLE_DEBUG_LOGGING:
@@ -181,7 +181,7 @@ class AudioMatcher:
                 working_audio = audio
 
             # TODO: shall we add this check if slice is too short?
-            # if working_audio.size < max(1, int(0.02 * self.sr)):
+            # if working_audio.size < max(1, int(0.02 * self.reference_sr)):
             #     raise ValueError("❌ Reference slice too short for robust analysis")
             
             # remember if its stereo or mono for later

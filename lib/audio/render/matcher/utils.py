@@ -41,6 +41,7 @@ class AudioInfo(TypedDict):
     bit_depth: int
     duration_seconds: float
     format: str
+    subtype: str
 
 class BitDepthInfo(TypedDict):
     target_bit_depth: int
@@ -80,7 +81,8 @@ def get_audio_info(audio_path: str) -> AudioInfo:
         channels=info.channels,
         bit_depth=bit_depth,
         duration_seconds=info.duration,
-        format=info.format
+        format=info.format,
+        subtype=info.subtype,
     )
 
 def resample_audio(
